@@ -1,0 +1,4 @@
+ hru_outlet                SWIFT 2026-12-04        MODULAR Rev 2026.baseline-78e42cb                      
+   num  name                             area                 INFLOW            flo             sed             orgn            sedp            no3             solp            nh3             no2            
+   --   --                               ha                   ---               m^3             tons            kg              kg              kg              kg              tons            null           
+   1    outlet1                           100.0000            INFLOW           0.2000E+06       20.00           300.0           100.0           1030.           400.0           0.000           0.000    

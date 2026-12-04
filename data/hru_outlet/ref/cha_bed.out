@@ -1,0 +1,3 @@
+ hru_outlet                SWIFT 2026-12-04        MODULAR Rev 2026.baseline-78e42cb                      
+       cha   name                            area          width          depth         length            d50           q           str_pow      strpow_cr    sed_cap_ppm      sed_cap_t        vel_tot         vel_cr        e_bed_t        e_bed_m           d_yr 
+        --    --                              ha             m              m             km              m           m3/s           W/m2           W/m2            ppm              t            m/s            m/s              t              m             --   

@@ -1,0 +1,4 @@
+object_prt.swf: hru_outlet fixture
+id obj_typ obj_id hyd_typ filename
+1 out 1 tot outlet1_tot.txt
+2 hru 1 tot hru1_tot.txt

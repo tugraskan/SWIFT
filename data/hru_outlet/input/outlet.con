@@ -1,0 +1,3 @@
+outlet.con: hru_outlet fixture
+id name gis_id area lat lon elev out wst cst ovfl rule out_tot
+1 outlet1 2 100.0 42.0 -93.6 290.0 1 sta1 0 0 null 0

@@ -161,6 +161,17 @@ if(Python3_FOUND AND EXISTS "${ref_dir}")
 endif()
 # add_test(Ithaca_sub6 python3 ${check_py} ${exe_path} ${ref_dir}/Ithaca_sub6 ${test_dir} ${aerr} ${rerr})
 
+# Small synthetic fixtures checked strictly by test/regress.py (see data/FIXTURES.md).
+set(regress "${PROJECT_SOURCE_DIR}/test/regress.py")
+foreach(case hru_outlet)
+    if(Python3_FOUND AND EXISTS "${PROJECT_SOURCE_DIR}/data/${case}/ref")
+        add_test(NAME ${case}
+                 COMMAND ${Python3_EXECUTABLE} ${regress} check ${exe_path}
+                         ${PROJECT_SOURCE_DIR}/data/${case}
+                         ${PROJECT_BINARY_DIR}/test_runs/${case})
+    endif()
+endforeach()
+
 
 #############################################################################
 # Summary

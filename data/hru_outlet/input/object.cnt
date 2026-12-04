@@ -1,0 +1,3 @@
+object.cnt: hru_outlet fixture
+name ls_area tot_area obj hru hlt ru gwflow aqu cha res rec exco dr canal pump out chandeg aqu2d herd wro
+hru_outlet 100.0 100.0 2 1 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0

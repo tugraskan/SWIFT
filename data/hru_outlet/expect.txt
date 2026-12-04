@@ -1,0 +1,11 @@
+# Independent hand check: 100 ha * 800 mm * 0.25 yield ratio = 200,000 m3/yr;
+# 2 mg/L soluble P * 200,000 m3 / 1000 = 400 kg/yr; no3 = (5 + 0.1 + 0.05) mg/L * 200,000 m3 / 1000 = 1030 kg
+# file             line-key  field  value     relerr
+out.out            outlet1   4      200000.0  1e-3
+out.out            outlet1   9      400.0     1e-3
+out.out            outlet1   8      1030.0    1e-3
+outlet1_tot.txt    outlet1   4      200000.0  1e-6
+outlet1_tot.txt    outlet1   9      400.0     1e-6
+hru.out            TOTAL     1      200000.0  1e-6
+hru.out            TOTAL     6      400.0     1e-6
+hru_ex.out         HRU       4      200.0     1e-3

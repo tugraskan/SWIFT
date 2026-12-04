@@ -1,0 +1,4 @@
+# Fixture inputs and reference outputs are tracked even though the top-level
+# .gitignore excludes *.out, *.OUT, readme* and similar names.
+!*
+!*/

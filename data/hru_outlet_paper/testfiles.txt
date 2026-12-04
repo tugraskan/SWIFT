@@ -1,0 +1,19 @@
+# outputs compared against ref/ (simulation.out holds the run date and is skipped)
+out.out
+hru.out
+hru_ex.out
+basin_ex.out
+basin_ch.out
+lsu_ex.out
+hyd.out
+drareas.out
+cha.out
+cha_bank.out
+cha_bed.out
+cha_fp.out
+res.out
+res_flo.out
+aqu.out
+ru.out
+outlet1_tot.txt
+hru1_tot.txt

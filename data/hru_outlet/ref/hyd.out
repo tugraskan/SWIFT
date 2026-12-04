@@ -1,0 +1,7 @@
+ hru_outlet                SWIFT 2026-12-04        MODULAR Rev 2026.baseline-78e42cb                      
+ name              typ        rcv_tot        src_tot     ---         typ             num         htyp            frac             flo                 sed                 orgn                sedp                no3                 solp                nh3                 no2            
+                                                                                                                                  m^3                 t/ha                kg/ha               kg/ha               kg/ha               kg/ha               kg/ha               null           
+hru0001            hru        0               1
+                                                        out               out        1           tot              1.000            0.2000E+06         20.00             300.0             100.0             1030.             400.0             0.000             0.000    
+outlet1            outlet     1               0
+                                                         in          hru             1           tot              1.000            0.2000E+06         20.00             300.0             100.0             1030.             400.0             0.000             0.000    
