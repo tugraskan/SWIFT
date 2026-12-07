@@ -1,0 +1,5 @@
+hru_dat.swf: hru_outlet fixture
+1
+id name lum slope hsg surf_stor dr
+na na na m/m na y/n y/n
+1 hru0001 agrl 0.02 B n n

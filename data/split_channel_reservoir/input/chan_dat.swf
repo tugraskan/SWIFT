@@ -1,0 +1,4 @@
+chan_dat.swf: split network
+id name order chw chd chs chl chn chk cherod cov sinu chseq d50 ch_clay carbon ch_bd chss d50_sub fps fpn n_conc p_conc p_bio
+1 stream1 1 4.0 1.5 0.02 0.5 0.04 0.0 0.0 0.0 1.1 0.02 0.01 10.0 0.0 1.4 0.0 20.0 0.000001 0.1 0.0 0.0 0.0
+1 stream1 2000.0 0.1 2.0 0.02 0.3 3.0 0.0 0.0 0.5 0.5

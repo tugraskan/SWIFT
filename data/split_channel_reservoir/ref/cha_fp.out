@@ -1,0 +1,4 @@
+ split_network             SWIFT 2026-12-04        MODULAR Rev 2026.baseline-78e42cb
+       cha   name                            area          q1/qm       rcur_dep      fp_inun_d      fp_flo_fr     fp_sed_con       trap_eff        depo_fr       fp_width         sed_in       fp_sed_t       fp_sed_m
+        --    --                              ha           --             --           days             --            ppm             --             --             km              t              t             mm
+           1 stream1                     75.00000       2000.000      0.1000000       2.000000      2.0000000E-02   2.138469      0.2663553      1.1391854E-02  7.6646335E-02   15.00000      0.1708778      3.1849034E-03

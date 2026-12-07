@@ -163,7 +163,7 @@ endif()
 
 # Small synthetic fixtures checked strictly by test/regress.py (see data/FIXTURES.md).
 set(regress "${PROJECT_SOURCE_DIR}/test/regress.py")
-foreach(case hru_outlet)
+foreach(case hru_outlet split_channel_reservoir)
     if(Python3_FOUND AND EXISTS "${PROJECT_SOURCE_DIR}/data/${case}/ref")
         add_test(NAME ${case}
                  COMMAND ${Python3_EXECUTABLE} ${regress} check ${exe_path}

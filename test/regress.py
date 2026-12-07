@@ -47,11 +47,6 @@ def run_model(exe, case_dir, run_dir):
 
 def to_float(tok):
     try:
-        int(tok)
-        return float(tok)
-    except ValueError:
-        pass
-    try:
         return float(tok)
     except ValueError:
         return None
@@ -78,10 +73,16 @@ def compare_file(ref, new, aerr, rerr):
                 if x != y:
                     errs.append(f"line {i} field {j}: '{y}' != ref '{x}'")
                 continue
-            if not math.isfinite(fy):
-                errs.append(f"line {i} field {j}: non-finite {y}")
+            if not math.isfinite(fx) or not math.isfinite(fy):
+                errs.append(f"line {i} field {j}: non-finite value (actual {y}, reference {x})")
                 continue
-            if abs(fx - fy) > aerr + rerr * abs(fx):
+            try:
+                ref_integer, new_integer = int(x), int(y)
+            except ValueError:
+                differs = abs(fx - fy) > aerr + rerr * abs(fx)
+            else:
+                differs = ref_integer != new_integer
+            if differs:
                 errs.append(f"line {i} field {j}: {y} != ref {x}")
     return errs
 
@@ -106,7 +107,7 @@ def check_expect(case_dir, run_dir):
                 if key in toks and len(toks) > idx:
                     found = True
                     got = to_float(toks[idx])
-                    if got is None or abs(got - val) > tol * abs(val):
+                    if got is None or not math.isfinite(got) or abs(got - val) > tol * abs(val):
                         errs.append(f"expect {fname} '{key}' [{idx}]: {got} != {val}")
                     break
         if not found:

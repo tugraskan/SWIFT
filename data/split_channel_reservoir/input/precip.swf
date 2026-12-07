@@ -1,0 +1,5 @@
+precip.swf: hru_outlet fixture
+1
+id name precip_mm pet_mm
+na na mm mm
+1 sta1 800.0 600.0

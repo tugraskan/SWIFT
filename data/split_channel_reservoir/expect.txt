@@ -1,0 +1,7 @@
+# The 25% direct branch carries 50,000 m3/yr and 100 kg/yr soluble P.
+outlet1_tot.txt outlet1 4 50000.0 1e-6
+outlet1_tot.txt outlet1 9 100.0 1e-6
+# The 75% branch loses 10% to diversion. Reservoir adds 1 ha * (800-600) mm * 10 m3/(ha mm).
+outlet2_tot.txt outlet2 4 137000.0 1e-6
+# Channel phosphorus transformation is zero and reservoir passes soluble P through.
+outlet2_tot.txt outlet2 9 270.0 1e-6

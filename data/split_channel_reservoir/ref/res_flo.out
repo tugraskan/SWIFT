@@ -1,0 +1,4 @@
+ split_network             SWIFT 2026-12-04        MODULAR Rev 2026.baseline-78e42cb
+       ires        name                   obj_no      area_ha            km            psa           pvol            esa           evol            flo      residence       trap_eff
+                                                                                        ha            m^3             ha            m^3            m^3          m3/m3           frac
+           1 reservoir1                          0   75.00000      0.0000000E+00   1.000000       10.00000       2.000000       20.00000       135000.0      0.7407407      0.9650646

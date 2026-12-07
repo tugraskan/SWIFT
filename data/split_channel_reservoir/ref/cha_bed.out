@@ -1,0 +1,4 @@
+ split_network             SWIFT 2026-12-04        MODULAR Rev 2026.baseline-78e42cb
+       cha   name                            area          width          depth         length            d50           q           str_pow      strpow_cr    sed_cap_ppm      sed_cap_t        vel_tot         vel_cr        e_bed_t        e_bed_m           d_yr
+        --    --                              ha             m              m             km              m           m3/s           W/m2           W/m2            ppm              t            m/s            m/s              t              m             --
+           1 stream1                     75.00000       4.000000       1.500000      0.5000000       20.00000       9.512938       1866.438      2.0619234E-04  2.6423968E+07   2714791.       2.783202       1.310336       37.96430      1.3558677E-02  9.0391180E-03

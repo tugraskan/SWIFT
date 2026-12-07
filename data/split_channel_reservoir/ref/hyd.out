@@ -1,0 +1,16 @@
+ split_network             SWIFT 2026-12-04        MODULAR Rev 2026.baseline-78e42cb
+ name              typ        rcv_tot        src_tot     ---         typ             num         htyp            frac             flo                 sed                 orgn                sedp                no3                 solp                nh3                 no2
+                                                                                                                                  m^3                 t/ha                kg/ha               kg/ha               kg/ha               kg/ha               kg/ha               null
+hru0001            hru        0               2
+                                                        out               out        1           tot             0.2500            0.5000E+05         5.000             75.00             25.00             257.5             100.0             0.000             0.000
+                                                        out               sdc        1           tot             0.7500            0.1500E+06         15.00             225.0             75.00             772.5             300.0             0.000             0.000
+reservoir1         res        1               1
+                                                         in          chandeg         1           tot              1.000            0.1350E+06         135.6             201.3             67.11             695.2             270.0             64.73             0.000
+                                                        out               out        2           tot              1.000            0.1370E+06         4.737             7.034             2.345             695.2             270.0             0.000             0.000
+outlet1            outlet     1               0
+                                                         in          hru             1           tot             0.2500            0.5000E+05         5.000             75.00             25.00             257.5             100.0             0.000             0.000
+outlet2            outlet     1               0
+                                                         in          res             1           tot              1.000            0.1370E+06         4.737             7.034             2.345             695.2             270.0             0.000             0.000
+stream1            chandeg    1               1
+                                                         in          hru             1           tot             0.7500            0.1500E+06         15.00             225.0             75.00             772.5             300.0             0.000             0.000
+                                                        out               res        1           tot              1.000            0.1350E+06         135.6             201.3             67.11             695.2             270.0             64.73             0.000

@@ -1,0 +1,9 @@
+ split_network             SWIFT 2026-12-04        MODULAR Rev 2026.baseline-78e42cb
+               flow            sediment        organic_n       organic_p       nitrate_no3     soluble_minp    bedload         null
+               m^3             tons            kg              kg              kg              kg              tons            null
+          ihru:                1          name: hru0001                area_ha:        100.0            precip:        800.0               lum: agrl                       hsg: B                    surf_stor:                n            dr:                n
+  TOTAL        200000.0       20.00000       300.0000       100.0000       1030.000       400.0000      0.0000000E+00  0.0000000E+00
+  PERCO        80000.00      0.0000000E+00  0.0000000E+00  0.0000000E+00   640.0000       1.600000      0.0000000E+00  0.0000000E+00
+  SURFACE      80000.00       16.00000       240.0000       80.00000       184.0000       200.0000      0.0000000E+00  0.0000000E+00
+  LATERAL      40000.00      0.4000000       20.00000       4.000000       242.8000       40.00000      0.0000000E+00  0.0000000E+00
+  TILE         80000.00       1.600000       40.00000       16.00000       644.0000       144.0000      0.0000000E+00  0.0000000E+00

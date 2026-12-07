@@ -1,0 +1,4 @@
+ split_network             SWIFT 2026-12-04        MODULAR Rev 2026.baseline-78e42cb
+       cha   name                            area          width         length       bulk_den          b_exp           clay         sinous        vel_tot         vel_cr       cohesion          edays       rad_curv        arc_len          ebank          ebank           w/yr
+        --    --                              ha             m             km           t/m3             --              %             --            m/s            m/s             Pa           days              m              m              t              m             --
+           1 stream1                     75.00000       4.000000      0.5000000       1.400000       3.500000       10.00000       1.100000       2.783202      0.4637229       1320.422       1.825000       13.40375       17.42400       169.7747       4.639871       1.159968

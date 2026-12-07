@@ -48,7 +48,11 @@
           !! route and add average annual flows
           call command
            
-          !! write object.prt
+          !! write reports in the legacy order (output_hru converts loads to per-area values)
+          call write_routing_outputs
+          call output_hru
+          call output_basin
+          call output_lsu
           call object_output
       
           !! write successful completion to screen and file

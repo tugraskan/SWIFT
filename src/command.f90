@@ -1,14 +1,6 @@
       subroutine command
       
-!!    ~ ~ ~ PURPOSE ~ ~ ~
-!!    for every day of simulation, this subroutine steps through the command
-!!    lines in the watershed configuration (.fig) file. Depending on the 
-!!    command code on the .fig file line, a command loop is accessed
-!!    ~ ~ ~ SUBROUTINES/FUNCTIONS CALLED ~ ~ ~
-!!    SWAT: subbasin, route, routres, transfer, recmon
-!!    SWAT: recepic, save, recday, recyear
-
-!!    ~ ~ ~ ~ ~ ~ END SPECIFICATIONS ~ ~ ~ ~ ~ ~
+!!    Route average annual flows in the configured watershed order.
 
       use hydrograph_module
       use constituent_mass_module
@@ -44,7 +36,6 @@
             
       sum = 0.
       
-      300   format((I4,4x1A,10x1F16.4),7x,5(1a16,8G16.4,10x))
 
       icmd = sp_ob1%objs
       do while (icmd /= 0)
@@ -196,45 +187,56 @@
             
           case ("outlet")  !outlet
             ob(icmd)%hd(1) = ob(icmd)%hin
-            write (1981, 300) ob(icmd)%props, ob(icmd)%name, ob(icmd)%area_ha,  &
-                ' INFLOW     ', ob(icmd)%hin
               
           case ("chandeg")  !swatdeg channel
             isdch = ob(icmd)%num
             isd_chsur = ob(icmd)%props2
-            call cha_control1 (icmd, sp_ob%chandeg)
+            call cha_control1 (icmd)
           end select
 
         !set the next command
         icmd = ob(icmd)%cmd_next
         
       end do
-              
+      end subroutine command
+
+      subroutine write_routing_outputs
+      use hydrograph_module, only : ob, sp_ob1, sp_ob, hyd_output, operator(*)
+      implicit none
+
+      integer :: object_index, iin, iout, ihtyp
+      type (hyd_output) :: load
+
+  300 format((I4,4x1A,10x1F16.4),7x,5(1a16,8G16.4,10x))
+
+      object_index = sp_ob1%objs
+      do while (object_index /= 0)
+        if (ob(object_index)%typ == "outlet") then
+          write (1981, 300) ob(object_index)%props, ob(object_index)%name, ob(object_index)%area_ha, &
+              ' INFLOW     ', ob(object_index)%hin
+        end if
+        object_index = ob(object_index)%cmd_next
+      end do
+
         !print all hydrographs
-        do icmd = 1, sp_ob%objs
-          write (1983,"((A16),3x(A8),2(I4,12x))") ob(icmd)%name, ob(icmd)%typ,  &
-              ob(icmd)%rcv_tot, ob(icmd)%src_tot
-        
+        do object_index = 1, sp_ob%objs
+          write (1983,"((A16),3x(A8),2(I4,12x))") ob(object_index)%name, ob(object_index)%typ,  &
+              ob(object_index)%rcv_tot, ob(object_index)%src_tot
+
           !print all inflow hydrographs
-          do iin = 1, ob(icmd)%rcv_tot
+          do iin = 1, ob(object_index)%rcv_tot
              write (1983,"(56XA4,9xA8,5xI4,11xA3,7x,*(G16.4,2x))") "in ",       &
-                 ob(icmd)%obtyp_in(iin), ob(icmd)%obtypno_in(iin),              &
-                 ob(icmd)%htyp_in(iin), ob(icmd)%frac_in(iin), ob(icmd)%hin_d(iin)
+                 ob(object_index)%obtyp_in(iin), ob(object_index)%obtypno_in(iin),              &
+                 ob(object_index)%htyp_in(iin), ob(object_index)%frac_in(iin), ob(object_index)%hin_d(iin)
           end do
-             
+
           !print all outflow hydrographs
-          do iout = 1, ob(icmd)%src_tot
-            ihtyp = ob(icmd)%ihtyp_out(iout)
-            ht1 = ob(icmd)%frac_out(iout) * ob(icmd)%hd(ihtyp)
+          do iout = 1, ob(object_index)%src_tot
+            ihtyp = ob(object_index)%ihtyp_out(iout)
+            load = ob(object_index)%frac_out(iout) * ob(object_index)%hd(ihtyp)
             write (1983,"(56XA4,9xA8,5xI4,11xA3,7x,*(G16.4,2x))") "out ",       &
-                ob(icmd)%obtyp_out(iout), ob(icmd)%obtypno_out(iout),           &
-                ob(icmd)%htyp_out(iout), ob(icmd)%frac_out(iout), ht1
+                ob(object_index)%obtyp_out(iout), ob(object_index)%obtypno_out(iout),           &
+                ob(object_index)%htyp_out(iout), ob(object_index)%frac_out(iout), load
           end do
         end do
-        
-      call output_hru
-      call output_basin
-      call output_lsu
-      
-      return
-      end
+      end subroutine write_routing_outputs

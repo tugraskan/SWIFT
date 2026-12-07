@@ -1,61 +1,77 @@
-      subroutine reservoir_control1 (iob)
-      
-!!    ~ ~ ~ PURPOSE ~ ~ ~
-!!    this subroutine controls the simulation of the land phase of the 
-!!    hydrologic cycle
+      module reservoir_routing_module
+      use hydrograph_module, only : hyd_output
+      use reservoir_module1, only : reservoir_data, reservoir1
+      implicit none
+      private
+      public :: route_reservoir, write_reservoir
 
-      use reservoir_module1
-      use reservoir_data_module
-      use hydrograph_module !, only : ob
-      use climate_module1
-      
+      contains
+
+      pure subroutine route_reservoir (inflow, properties, precip_mm, pet_mm, outflow, residence, trap_eff)
+        type (hyd_output), intent(in) :: inflow
+        type (reservoir_data), intent(in) :: properties
+        real, intent(in) :: precip_mm, pet_mm
+        type (hyd_output), intent(out) :: outflow
+        real, intent(out) :: residence, trap_eff
+        real :: precip_m3, evap_m3
+
+        !! calculate Brune trap efficiency (deposition)
+        residence = 0.
+        if (inflow%flo > 1.) then
+          !! ha-m / m3
+          residence = 10000. * properties%pvol / inflow%flo
+          trap_eff = residence / (.012 + 1.02 * residence)
+        else
+          trap_eff = 0.
+        end if
+
+        !! assume outflow = inflow - evap + precip
+        evap_m3 =  10. * pet_mm * properties%psa         !m3=10*ha*mm
+        precip_m3 =  10. * precip_mm * properties%psa    !m3=10*ha*mm
+        !! limit evaporation to inflow plus precipitation (no negative outflow)
+        outflow%flo = Max (0., inflow%flo - evap_m3 + precip_m3)
+
+        !! sediment and constituents leaving reservoir
+        outflow%sed = (1. - trap_eff) * inflow%sed
+        outflow%orgn = (1. - trap_eff) * inflow%orgn
+        outflow%sedp = (1. - trap_eff) * inflow%sedp
+        outflow%no3 = inflow%no3
+        outflow%solp = inflow%solp
+
+        outflow%nh3 = 0.
+        outflow%no2 = 0.
+      end subroutine route_reservoir
+
+      subroutine write_reservoir (ires, reservoir, inflow, outflow, residence, trap_eff)
+        integer, intent(in) :: ires
+        type (reservoir1), intent(in) :: reservoir
+        type (hyd_output), intent(in) :: inflow, outflow
+        real, intent(in) :: residence, trap_eff
+
+  300   format((I4,4x1A,1F16.4),*(8x,1a16,8G16.4,2x))
+        write (1977, 300) ires, reservoir%name, reservoir%area_ha,  &
+            ' INFLOW     ', inflow,                              &
+            ' OUTFLOW    ', outflow
+  !!    res_flo.out file
+        write (1987,*) ires, reservoir, inflow%flo, residence, trap_eff
+      end subroutine write_reservoir
+      end module reservoir_routing_module
+
+      subroutine reservoir_control1 (iob)
+      use reservoir_module1, only : res1
+      use hydrograph_module, only : ob, iwst
+      use climate_module1, only : cli
+      use reservoir_routing_module, only : route_reservoir, write_reservoir
       implicit none
 
-      integer :: ires                   !none       |reservoir number
-      integer :: ires_db                !none       |reservoir data pointer
-      integer,  intent (in) :: iob      !none       |object number
-      real :: residence                 !m3/m3      |residence time
-      real :: trap_eff                  !frac       |Brune reservoir trap efficiency
-      real :: precip_m3                 !m3         |precipitation on reservoir surface
-      real :: evap_m3                   !m3         |evaporation from reservoir surface
-      
-      300   format((I4,4x1A,1F16.4),*(8x,1a16,8G16.4,2x))
-      
+      integer, intent(in) :: iob
+      integer :: ires
+      real :: residence, trap_eff
+
       ires = ob(iob)%num
-      ires_db = ob(iob)%props
       iwst = ob(iob)%wst
       res1(ires)%area_ha = ob(iob)%area_ha
-            
-      !! calculate Brune trap efficiency (deposition)
-      residence = 0.
-      if (ob(iob)%hin%flo > 1.) then
-        !! ha-m / m3
-        residence = 10000. * res1(ires)%res_db%pvol / ob(iob)%hin%flo
-        trap_eff = residence / (.012 + 1.02 * residence)
-      else
-        trap_eff = 0.
-      end if
-
-      !! assume outflow = inflow - evap + precip
-      evap_m3 =  10. * cli(iwst)%pet_mm * res1(ires)%res_db%psa         !m3=10*ha*mm
-      precip_m3 =  10. * cli(iwst)%precip_mm * res1(ires)%res_db%psa    !m3=10*ha*mm
-      !! limit evaporation to inflow plus precipitation (no negative outflow)
-      ob(iob)%hd(1) = hz
-      ob(iob)%hd(1)%flo = Max (0., ob(iob)%hin%flo - evap_m3 + precip_m3)
-
-      !! sediment and constituents leaving reservoir
-      ob(iob)%hd(1)%sed = (1. - trap_eff) * ob(iob)%hin%sed
-      ob(iob)%hd(1)%orgn = (1. - trap_eff) * ob(iob)%hin%orgn
-      ob(iob)%hd(1)%sedp = (1. - trap_eff) * ob(iob)%hin%sedp
-      ob(iob)%hd(1)%no3 = ob(iob)%hin%no3
-      ob(iob)%hd(1)%solp = ob(iob)%hin%solp
-      
-      
-      write (1977, 300) ires, res1(ires)%name, res1(ires)%area_ha,  &
-          ' INFLOW     ', ob(iob)%hin,                              &
-          ' OUTFLOW    ', ob(iob)%hd(1)
-!!    res_flo.out file
-      write (1987,*) ires, res1(ires), ob(iob)%hin%flo, residence, trap_eff
-      
-      return
+      call route_reservoir (ob(iob)%hin, res1(ires)%res_db, cli(iwst)%precip_mm, cli(iwst)%pet_mm, &
+                            ob(iob)%hd(1), residence, trap_eff)
+      call write_reservoir (ires, res1(ires), ob(iob)%hin, ob(iob)%hd(1), residence, trap_eff)
       end subroutine reservoir_control1
