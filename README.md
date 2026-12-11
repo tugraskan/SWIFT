@@ -59,8 +59,8 @@ In addition to CMake, the following tools are also needed:
 
 - `git` tool for version control
 - `make` tool (for building)
-- Intel `ifx` or `ifort` compiler and linker (for compiling/linking). `gfortran` does not yet compile the sources with the settings in `CMakeLists.txt`.
-- `python3` (only for running regression tests; this repository has no SWIFT test case yet)
+- GNU `gfortran` or Intel `ifx` or `ifort` (for compiling and linking).
+- `python3` (for running the regression tests)
 - `ford` (for documentation generation)
 
 Use the operating system's preferred way of adding those tools to your installation. There is certainly more than one way of getting and installing them.

@@ -67,7 +67,7 @@
       ru_seq = 0
       
      200   format((6XA8),(A5),(14XA),2(A),(*(A))4X)                             !format for writing to drareas.out header
-     300   format((I,3X),((A)),(I),2(8XF16.4),6X(I),14X(A),(*(G16.6,6x)))   !format for writing to drareas.out file
+     300   format(I12,3X,A,I12,2(8X,F16.4),6X,I12,14X,A,*(G16.6,6X))   !format for writing to drareas.out file
           
       !!- set first object number of each type
       nspu = 1

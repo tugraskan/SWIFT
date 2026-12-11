@@ -2,6 +2,8 @@
 project: SWIFT+
 output_dir: @CMAKE_CURRENT_BINARY_DIR@/doc
 src_dir: src
+    @CMAKE_CURRENT_BINARY_DIR@/generated
+exclude: main.f90
 version: @SWIFT_VERSION@ 
 revision: @SWIFT_VERSION@ 
 print_creation_date: true

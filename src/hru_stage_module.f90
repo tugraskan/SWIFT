@@ -125,7 +125,7 @@
         real, intent (in) :: area_ha
         type (hyd_output), dimension(5), intent (in) :: hd
 
-  300   format((A4,1I,1F16.4),4x,*(1a16,8G16.4,6x))                             !hru format
+  300   format((A4,I12,F16.4),4x,*(1a16,8G16.4,6x))                             !hru format
 
         write (iunit, 300) ' HRU ', ihru, area_ha, &
           ' TOTAL      ', hd(1), &

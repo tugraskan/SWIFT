@@ -32,6 +32,7 @@ endif()
 # program runs without Intel's runtime DLLs installed.
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
+# Some inherited routines use Fortran's default implicit typing on both compilers.
 if (UNIX)
     if(CMAKE_Fortran_COMPILER_ID STREQUAL Intel)
         set(fdialect        "-free -fpe0 -traceback -diag-disable=10448")
@@ -46,7 +47,7 @@ if (UNIX)
         set(FFC             "ifx")
         link_libraries("-static")
     elseif(CMAKE_Fortran_COMPILER_ID MATCHES GNU)
-        set(fdialect        "-fcheck=all -ffpe-trap=invalid,zero,overflow,underflow -fimplicit-none -ffree-line-length-none -fbacktrace -finit-local-zero -fno-unsafe-math-optimizations -frounding-math -fsignaling-nans")
+        set(fdialect        "-fcheck=all -ffpe-trap=invalid,zero,overflow,underflow -ffree-line-length-none -fbacktrace -finit-local-zero -fno-unsafe-math-optimizations -frounding-math -fsignaling-nans")
         set(fdebug          "-Wall")
         set(frelease        "-O")
         set(FFC             "gnu")
@@ -68,7 +69,7 @@ elseif(WIN32)
         set(FFC             "ifx")
         link_libraries("-static")
     elseif(CMAKE_Fortran_COMPILER_ID MATCHES GNU)
-        set(fdialect        "-fcheck=all -ffpe-trap=invalid,zero,overflow,underflow -fimplicit-none -ffree-line-length-none -fbacktrace -finit-local-zero -fno-unsafe-math-optimizations -frounding-math -fsignaling-nans")
+        set(fdialect        "-fcheck=all -ffpe-trap=invalid,zero,overflow,underflow -ffree-line-length-none -fbacktrace -finit-local-zero -fno-unsafe-math-optimizations -frounding-math -fsignaling-nans")
         set(fdebug          "-Wall ")
         set(FFC             "gnu")
         set(frelease        "-O")
@@ -113,14 +114,19 @@ set(CMAKE_Fortran_FLAGS_RELEASE "${frelease}")
 #     message(STATUS "${_variableName}=${${_variableName}}")
 # endforeach()
 
+file(GLOB sources src/*.f90)
 if(EXISTS "${PROJECT_SOURCE_DIR}/src/main.f90.in")
+    # Each compiler build needs its own banner and generated entry point.
+    list(REMOVE_ITEM sources "${PROJECT_SOURCE_DIR}/src/main.f90")
+    set(generated_main "${PROJECT_BINARY_DIR}/generated/swift_main.f90")
+    list(APPEND sources "${generated_main}")
     string(TIMESTAMP ISO   "%Y-%m-%d %H:%M:%S")
     string(TIMESTAMP TODAY "%Y-%m-%d")  # e.g. produces 2023-12-07
     string(TIMESTAMP YEAR  "%Y")
 
     configure_file(
         "${PROJECT_SOURCE_DIR}/src/main.f90.in"
-        "${PROJECT_SOURCE_DIR}/src/main.f90"
+        "${generated_main}"
     )
 endif()
 
@@ -132,7 +138,7 @@ if(EXISTS "${PROJECT_SOURCE_DIR}/ford.md.in")
 endif()
 
 
-file(GLOB sources src/*.f90)
+
 add_executable(${SWIFT_EXE} ${sources})
 
 #############################################################################

@@ -69,7 +69,7 @@
       write (1981, 200) obj_hdr%num, obj_hdr%name, obj_hdr%area,    &
           ' INFLOW     ', hyd_hdr2
       write (1981, 200) " --  ", " --  ", " ha  ",  &                   !write header units
-          ('---        ', hdr_cha_unt) 
+          '---        ', hdr_cha_unt
       
       open (1982,file = "ru.out",recl=1200)
       write (1982,*) bsn%name, prog                                     !write file name

@@ -163,7 +163,7 @@
         integer :: src_tot = 0          !total number of outgoing (source) objects
         integer :: rcv_tot = 0          !total number of incoming (receiving) hydrographs
         integer :: dfn_tot = 0          !total number of defining objects (ie hru"s within a subbasin)
-        integer :: ru_tot               !number of routing units that contain this object
+        integer :: ru_tot = 0           !number of routing units that contain this object
         integer,  dimension (:), allocatable :: ru                  !subbasin the element is in
         integer :: elem                 !subbasins element number for this object- used for routing over (can only have one)
         integer :: flood_ch_lnk = 0     !channel the landscape unit is linked to

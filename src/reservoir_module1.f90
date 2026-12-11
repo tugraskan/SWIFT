@@ -13,9 +13,9 @@
       
       type reservoir1
         character(len=25) :: name = ""
-        integer :: obj_no
+        integer :: obj_no = 0
         real :: area_ha
-        real :: km
+        real :: km = 0.
         type (reservoir_data) :: res_db
       end type reservoir1
       type (reservoir1), dimension(:), allocatable, target :: res1

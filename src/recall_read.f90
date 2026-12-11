@@ -82,7 +82,7 @@
             exit
 		  endif
 		  !!check if the file is a recall typ is 1 and swift_nam flag is true
-          if (rec_typ == '1' .AND. nam%used == .TRUE.) then                                                             
+          if (rec_typ == '1' .AND. nam%used) then
             open(108, file=trim(rec_filename))
             read(108, *, iostat=eof) titldum
             if (eof < 0) then
